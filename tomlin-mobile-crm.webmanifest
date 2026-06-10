@@ -1,0 +1,19 @@
+{
+  "name": "Tomlin Agency CRM",
+  "short_name": "Tomlin CRM",
+  "description": "Standalone mobile CRM for Tomlin Agency leads and activity.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fbfcff",
+  "theme_color": "#11304c",
+  "icons": [
+    {
+      "src": "./tomlin-crm-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,1008 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tomlin Agency Mobile CRM</title>
+  <meta name="theme-color" content="#11304c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Tomlin CRM">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="./tomlin-mobile-crm.webmanifest">
+  <link rel="icon" href="./tomlin-crm-icon.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --ink: #17202a;
+      --muted: #657082;
+      --line: #dde4ef;
+      --paper: #fbfcff;
+      --navy: #11304c;
+      --teal: #00a6a6;
+      --mint: #1fc58e;
+      --coral: #f25f5c;
+      --gold: #ffb703;
+      --blue: #3a86ff;
+      --violet: #7b61ff;
+      --soft-teal: #e5fbf7;
+      --soft-coral: #fff0ed;
+      --soft-gold: #fff7db;
+      --soft-blue: #edf5ff;
+      --shadow: 0 16px 34px rgba(17, 48, 76, .13);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        linear-gradient(120deg, rgba(0, 166, 166, .12), transparent 28%),
+        linear-gradient(220deg, rgba(242, 95, 92, .14), transparent 32%),
+        var(--paper);
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+    }
+
+    button {
+      border: 0;
+      cursor: pointer;
+    }
+
+    .app {
+      width: min(100%, 520px);
+      min-height: 100vh;
+      margin: 0 auto;
+      background: rgba(255,255,255,.88);
+      box-shadow: 0 0 0 1px rgba(17, 48, 76, .06), var(--shadow);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header {
+      padding: 18px 16px 14px;
+      background: linear-gradient(135deg, var(--navy), #0d5062 58%, #0f7d70);
+      color: white;
+    }
+
+    .topline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      min-width: 0;
+    }
+
+    .brand strong {
+      display: block;
+      font-size: 20px;
+      line-height: 1.1;
+      letter-spacing: 0;
+    }
+
+    .brand span {
+      display: block;
+      color: rgba(255,255,255,.76);
+      font-size: 12px;
+      margin-top: 5px;
+    }
+
+    .avatar {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(255,255,255,.16);
+      border: 1px solid rgba(255,255,255,.25);
+      font-weight: 800;
+      flex: 0 0 auto;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .stat {
+      min-height: 70px;
+      border-radius: 8px;
+      padding: 10px 8px;
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.18);
+    }
+
+    .stat b {
+      display: block;
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .stat span {
+      display: block;
+      margin-top: 7px;
+      font-size: 11px;
+      line-height: 1.15;
+      color: rgba(255,255,255,.78);
+    }
+
+    main {
+      flex: 1;
+      overflow: auto;
+      padding: 14px 14px 92px;
+    }
+
+    .toolbar {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .search,
+    select,
+    input,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: white;
+      color: var(--ink);
+      min-height: 42px;
+      border-radius: 8px;
+      padding: 10px 12px;
+      outline: none;
+    }
+
+    .search:focus,
+    select:focus,
+    input:focus,
+    textarea:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(0,166,166,.13);
+    }
+
+    .filter {
+      min-width: 116px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 16px 2px 9px;
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      font-weight: 800;
+      letter-spacing: .08em;
+    }
+
+    .lead-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .lead-card {
+      width: 100%;
+      text-align: left;
+      background: white;
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--teal);
+      border-radius: 8px;
+      padding: 12px;
+      box-shadow: 0 8px 18px rgba(17,48,76,.06);
+    }
+
+    .lead-card.active {
+      border-color: rgba(0,166,166,.6);
+      border-left-color: var(--coral);
+      box-shadow: 0 10px 22px rgba(0,166,166,.13);
+    }
+
+    .lead-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .lead-name {
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.2;
+      word-break: break-word;
+    }
+
+    .subline {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 5px;
+      line-height: 1.25;
+    }
+
+    .chip-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 11px;
+    }
+
+    .chip {
+      min-height: 24px;
+      border-radius: 999px;
+      padding: 5px 8px;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.15;
+      white-space: nowrap;
+      background: var(--soft-blue);
+      color: #20569e;
+    }
+
+    .chip.hot { background: var(--soft-coral); color: #bb3f38; }
+    .chip.won { background: var(--soft-teal); color: #08775c; }
+    .chip.next { background: var(--soft-gold); color: #8a6100; }
+    .chip.paid { background: #f0efff; color: #5c49cb; }
+
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .detail {
+      display: grid;
+      gap: 10px;
+    }
+
+    .record {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+    }
+
+    .record h2 {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.1;
+    }
+
+    .grid-two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .field {
+      background: #f7f9fc;
+      border-radius: 8px;
+      padding: 10px;
+      min-height: 58px;
+    }
+
+    .field span {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+
+    .field b {
+      display: block;
+      margin-top: 6px;
+      font-size: 14px;
+      line-height: 1.2;
+      word-break: break-word;
+    }
+
+    .activity-form {
+      display: grid;
+      gap: 10px;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    .primary {
+      min-height: 46px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--teal), var(--mint));
+      color: white;
+      font-weight: 900;
+      box-shadow: 0 12px 20px rgba(0,166,166,.2);
+    }
+
+    .secondary {
+      min-height: 40px;
+      border-radius: 8px;
+      background: var(--soft-blue);
+      color: #1f528f;
+      font-weight: 800;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 9px;
+    }
+
+    .event {
+      display: grid;
+      grid-template-columns: 4px 1fr;
+      gap: 10px;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 11px;
+    }
+
+    .event-bar {
+      border-radius: 999px;
+      background: var(--coral);
+    }
+
+    .event strong {
+      display: block;
+      font-size: 13px;
+      line-height: 1.2;
+    }
+
+    .event span {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.3;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 78px;
+      transform: translateX(-50%) translateY(20px);
+      width: min(calc(100% - 28px), 492px);
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: #102a43;
+      color: white;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: .22s ease;
+      z-index: 5;
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    nav {
+      position: fixed;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+      width: min(100%, 520px);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding: 10px 14px 12px;
+      background: rgba(255,255,255,.94);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--line);
+    }
+
+    .nav-btn {
+      height: 52px;
+      border-radius: 8px;
+      background: #f2f6fb;
+      color: var(--muted);
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+    }
+
+    .nav-btn.active {
+      background: var(--navy);
+      color: white;
+    }
+
+    @media (min-width: 780px) {
+      body {
+        padding: 18px 0;
+      }
+
+      .app {
+        min-height: calc(100vh - 36px);
+        border-radius: 18px;
+      }
+
+      nav {
+        border-radius: 0 0 18px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="topline">
+        <div class="brand">
+          <strong>Tomlin Agency CRM</strong>
+          <span id="todayLabel">Mobile command center</span>
+        </div>
+        <div class="avatar">TA</div>
+      </div>
+      <div class="stats" aria-label="CRM totals">
+        <div class="stat"><b id="statLeads">0</b><span>Open leads</span></div>
+        <div class="stat"><b id="statCalls">0</b><span>Calls</span></div>
+        <div class="stat"><b id="statAppts">0</b><span>Appts</span></div>
+        <div class="stat"><b id="statPremium">$0</b><span>Premium</span></div>
+      </div>
+    </header>
+
+    <main>
+      <section class="panel active" id="panel-leads">
+        <div class="toolbar">
+          <input class="search" id="search" type="search" placeholder="Search leads">
+          <select class="filter" id="statusFilter" aria-label="Filter status">
+            <option value="All">All</option>
+            <option value="New">New</option>
+            <option value="Contacted">Contacted</option>
+            <option value="Appointment Set">Appointment Set</option>
+            <option value="Application">Application</option>
+            <option value="Issued">Issued</option>
+          </select>
+        </div>
+        <div class="section-title"><span>Pipeline</span><span id="leadCount">0</span></div>
+        <div class="lead-list" id="leadList"></div>
+      </section>
+
+      <section class="panel" id="panel-detail">
+        <div class="detail">
+          <div class="record">
+            <div class="lead-head">
+              <div>
+                <h2 id="detailName">Lead</h2>
+                <div class="subline" id="detailMeta"></div>
+              </div>
+              <button class="secondary" id="backToLeads" type="button">Leads</button>
+            </div>
+            <div class="chip-row" id="detailChips"></div>
+          </div>
+          <div class="grid-two">
+            <div class="field"><span>Producer</span><b id="detailProducer"></b></div>
+            <div class="field"><span>Next Follow-Up</span><b id="detailNext"></b></div>
+            <div class="field"><span>Last Activity</span><b id="detailLast"></b></div>
+            <div class="field"><span>Projected</span><b id="detailProjected"></b></div>
+          </div>
+          <button class="primary" id="quickLog" type="button">Log Activity</button>
+          <div class="section-title"><span>Activity</span><span id="detailActivityCount">0</span></div>
+          <div class="timeline" id="detailTimeline"></div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-activity">
+        <form class="activity-form" id="activityForm">
+          <select id="activityLead" aria-label="Lead"></select>
+          <div class="row">
+            <input id="activityDate" type="date" aria-label="Date">
+            <select id="activityType" aria-label="Activity type">
+              <option>Call</option>
+              <option>Contact</option>
+              <option>Appointment Set</option>
+              <option>Appointment Sat</option>
+              <option>Quote</option>
+              <option>Application</option>
+              <option>Policy Issued</option>
+            </select>
+          </div>
+          <div class="row">
+            <select id="activitySource" aria-label="Lead source">
+              <option>Referral</option>
+              <option>Facebook</option>
+              <option>Google</option>
+              <option>Website</option>
+              <option>Paid</option>
+              <option>Cold Call</option>
+              <option>Networking</option>
+              <option>Walk-in</option>
+              <option>Partner</option>
+              <option>Existing Client</option>
+              <option>Other</option>
+            </select>
+            <input id="activityPremium" inputmode="numeric" type="number" min="0" step="50" placeholder="Premium">
+          </div>
+          <textarea id="activityNotes" placeholder="Notes"></textarea>
+          <button class="primary" type="submit">Save Activity</button>
+        </form>
+        <div class="section-title"><span>Daily Log</span><span id="logCount">0</span></div>
+        <div class="timeline" id="activityTimeline"></div>
+      </section>
+
+      <section class="panel" id="panel-add">
+        <form class="activity-form" id="leadForm">
+          <input id="leadName" placeholder="Client or prospect name" required>
+          <div class="row">
+            <input id="leadPhone" placeholder="Phone">
+            <input id="leadEmail" placeholder="Email">
+          </div>
+          <div class="row">
+            <select id="leadProducer" aria-label="Producer"></select>
+            <select id="leadSource" aria-label="Lead source"></select>
+          </div>
+          <div class="row">
+            <select id="leadProduct" aria-label="Product"></select>
+            <select id="leadCarrier" aria-label="Carrier"></select>
+          </div>
+          <div class="row">
+            <select id="leadStatus" aria-label="Status"></select>
+            <input id="leadPremium" inputmode="numeric" type="number" min="0" step="50" placeholder="Premium">
+          </div>
+          <textarea id="leadNotes" placeholder="Next step"></textarea>
+          <button class="primary" type="submit">Create Lead</button>
+        </form>
+        <div class="section-title"><span>Standalone Tools</span><span>On phone</span></div>
+        <div class="activity-form">
+          <button class="secondary" id="exportData" type="button">Export Backup</button>
+          <button class="secondary" id="resetDemo" type="button">Reset Demo Data</button>
+        </div>
+      </section>
+    </main>
+
+    <nav aria-label="Main navigation">
+      <button class="nav-btn active" data-panel="leads" type="button">Leads</button>
+      <button class="nav-btn" data-panel="activity" type="button">Log</button>
+      <button class="nav-btn" data-panel="add" type="button">New</button>
+    </nav>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    const currency = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+    const dateFmt = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric" });
+
+    const storageKey = "tomlinStandaloneCrm.v1";
+    const producers = ["Lawrence Tomlin", "Anniah Castillo", "Cameron Singletary", "Jacob Feldman"];
+    const leadSources = ["Referral", "Facebook", "Google", "Website", "Paid", "Cold Call", "Networking", "Walk-in", "Partner", "Existing Client", "Other"];
+    const products = ["Mortgage Protection", "Final Expense", "Term Life", "Whole Life", "IUL", "General Life", "Other"];
+    const carriers = ["Corebridge", "American Amicable", "Americo", "Banner Life", "F&G", "Foresters", "Mutual of Omaha", "SBLI", "TransAmerica", "UHL", "Other"];
+    const statuses = ["New", "Contacted", "Appointment Set", "Appointment Sat", "Quoted", "Application", "Issued", "Lost", "Follow-Up", "Referred to SME"];
+    let selectedLeadId = "L-1002";
+    let activePanel = "leads";
+
+    const starterLeads = [
+      {
+        id: "L-1001",
+        name: "Rachel Moore",
+        producer: "Anniah Castillo",
+        source: "Referral",
+        product: "Mortgage Protection",
+        carrier: "Corebridge",
+        status: "Appointment Set",
+        premium: 1200,
+        probability: 65,
+        nextFollowUp: "2026-07-03",
+        lastActivity: "2026-07-01",
+        calls: 2,
+        contacts: 1,
+        appointments: 1,
+        applications: 0,
+        policies: 0,
+        phone: "(555) 214-0188"
+      },
+      {
+        id: "L-1002",
+        name: "Daniel Price",
+        producer: "Cameron Singletary",
+        source: "Paid",
+        product: "Final Expense",
+        carrier: "American Amicable",
+        status: "Application",
+        premium: 1800,
+        probability: 82,
+        nextFollowUp: "2026-07-04",
+        lastActivity: "2026-07-01",
+        calls: 4,
+        contacts: 2,
+        appointments: 1,
+        applications: 1,
+        policies: 0,
+        phone: "(555) 340-9081"
+      },
+      {
+        id: "L-1003",
+        name: "Marcus Bennett",
+        producer: "Jacob Feldman",
+        source: "Google",
+        product: "Term Life",
+        carrier: "Americo",
+        status: "New",
+        premium: 0,
+        probability: 30,
+        nextFollowUp: "2026-07-05",
+        lastActivity: "2026-07-01",
+        calls: 1,
+        contacts: 0,
+        appointments: 0,
+        applications: 0,
+        policies: 0,
+        phone: "(555) 902-4410"
+      }
+    ];
+
+    const starterActivities = [
+      { leadId: "L-1002", date: "2026-07-01", type: "Application", source: "Paid", premium: 1800, notes: "Application submitted and pending carrier review." },
+      { leadId: "L-1001", date: "2026-07-01", type: "Appointment Set", source: "Referral", premium: 1200, notes: "Booked evening appointment." },
+      { leadId: "L-1003", date: "2026-07-01", type: "Call", source: "Google", premium: 0, notes: "Left voicemail." }
+    ];
+
+    let savedState = loadState();
+    let leads = savedState.leads;
+    let activities = savedState.activities;
+    selectedLeadId = savedState.selectedLeadId || selectedLeadId;
+
+    const statusRank = {
+      "New": 1,
+      "Contacted": 2,
+      "Appointment Set": 3,
+      "Appointment Sat": 4,
+      "Quote": 5,
+      "Application": 6,
+      "Policy Issued": 7
+    };
+
+    function $(id) {
+      return document.getElementById(id);
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(storageKey);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.leads) && Array.isArray(parsed.activities)) {
+            return parsed;
+          }
+        }
+      } catch (error) {}
+      return {
+        leads: clone(starterLeads),
+        activities: clone(starterActivities),
+        selectedLeadId: "L-1002"
+      };
+    }
+
+    function clone(value) {
+      return JSON.parse(JSON.stringify(value));
+    }
+
+    function saveState() {
+      localStorage.setItem(storageKey, JSON.stringify({ leads, activities, selectedLeadId }));
+    }
+
+    function todayISO() {
+      return "2026-07-01";
+    }
+
+    function displayDate(value) {
+      const [year, month, day] = value.split("-").map(Number);
+      return dateFmt.format(new Date(year, month - 1, day));
+    }
+
+    function statusFor(type, current) {
+      const map = {
+        "Call": "Contacted",
+        "Contact": "Contacted",
+        "Appointment Set": "Appointment Set",
+        "Appointment Sat": "Appointment Sat",
+        "Quote": "Quoted",
+        "Application": "Application",
+        "Policy Issued": "Issued"
+      };
+      const next = map[type] || current;
+      const nextRank = statusRank[next] || 0;
+      const currentRank = statusRank[current] || 0;
+      return nextRank >= currentRank ? next : current;
+    }
+
+    function selectedLead() {
+      return leads.find(lead => lead.id === selectedLeadId) || leads[0];
+    }
+
+    function leadActivities(leadId) {
+      return activities
+        .filter(item => item.leadId === leadId)
+        .sort((a, b) => b.date.localeCompare(a.date));
+    }
+
+    function applyActivityToLead(activity) {
+      const lead = leads.find(item => item.id === activity.leadId);
+      if (!lead) return;
+      lead.lastActivity = activity.date;
+      lead.source = activity.source || lead.source;
+      lead.status = statusFor(activity.type, lead.status);
+      if (activity.premium > 0) lead.premium = activity.premium;
+      if (activity.type === "Call") lead.calls += 1;
+      if (activity.type === "Contact") lead.contacts += 1;
+      if (activity.type === "Appointment Set") lead.appointments += 1;
+      if (activity.type === "Application") lead.applications += 1;
+      if (activity.type === "Policy Issued") {
+        lead.policies += 1;
+        lead.status = "Issued";
+        lead.probability = 100;
+      }
+      const next = new Date(activity.date + "T12:00:00");
+      next.setDate(next.getDate() + 2);
+      lead.nextFollowUp = next.toISOString().slice(0, 10);
+    }
+
+    function renderStats() {
+      const open = leads.filter(lead => !["Issued", "Lost"].includes(lead.status)).length;
+      const calls = leads.reduce((sum, lead) => sum + lead.calls, 0);
+      const appts = leads.reduce((sum, lead) => sum + lead.appointments, 0);
+      const premium = leads.reduce((sum, lead) => sum + lead.premium, 0);
+      $("statLeads").textContent = open;
+      $("statCalls").textContent = calls;
+      $("statAppts").textContent = appts;
+      $("statPremium").textContent = currency.format(premium);
+      $("todayLabel").textContent = displayDate(todayISO());
+    }
+
+    function chipClass(value) {
+      if (value === "Issued") return "won";
+      if (value === "Application" || value === "Appointment Set") return "hot";
+      if (value === "Paid") return "paid";
+      return "";
+    }
+
+    function renderLeads() {
+      const query = $("search").value.trim().toLowerCase();
+      const status = $("statusFilter").value;
+      const list = leads
+        .filter(lead => status === "All" || lead.status === status)
+        .filter(lead => !query || `${lead.name} ${lead.source} ${lead.producer} ${lead.product}`.toLowerCase().includes(query))
+        .sort((a, b) => b.probability - a.probability);
+      $("leadCount").textContent = `${list.length} shown`;
+      $("leadList").innerHTML = list.map(lead => `
+        <button class="lead-card ${lead.id === selectedLeadId ? "active" : ""}" type="button" data-lead-id="${lead.id}">
+          <div class="lead-head">
+            <div>
+              <div class="lead-name">${lead.name}</div>
+              <div class="subline">${lead.product} · ${lead.producer}</div>
+            </div>
+            <span class="chip ${chipClass(lead.status)}">${lead.status}</span>
+          </div>
+          <div class="chip-row">
+            <span class="chip ${chipClass(lead.source)}">${lead.source}</span>
+            <span class="chip next">${displayDate(lead.nextFollowUp)}</span>
+            <span class="chip">${currency.format(lead.premium)}</span>
+          </div>
+        </button>
+      `).join("");
+
+      document.querySelectorAll("[data-lead-id]").forEach(button => {
+        button.addEventListener("click", () => {
+          selectedLeadId = button.dataset.leadId;
+          showPanel("detail");
+        });
+      });
+    }
+
+    function renderDetail() {
+      const lead = selectedLead();
+      const events = leadActivities(lead.id);
+      $("detailName").textContent = lead.name;
+      $("detailMeta").textContent = `${lead.phone} · ${lead.product} · ${lead.carrier}`;
+      $("detailProducer").textContent = lead.producer;
+      $("detailNext").textContent = displayDate(lead.nextFollowUp);
+      $("detailLast").textContent = displayDate(lead.lastActivity);
+      $("detailProjected").textContent = `${currency.format(lead.premium)} · ${lead.probability}%`;
+      $("detailActivityCount").textContent = `${events.length} logged`;
+      $("detailChips").innerHTML = `
+        <span class="chip ${chipClass(lead.status)}">${lead.status}</span>
+        <span class="chip ${chipClass(lead.source)}">${lead.source}</span>
+        <span class="chip">${lead.calls} calls</span>
+      `;
+      $("detailTimeline").innerHTML = events.map(event => eventMarkup(event)).join("");
+    }
+
+    function eventMarkup(event) {
+      const lead = leads.find(item => item.id === event.leadId);
+      return `
+        <div class="event">
+          <div class="event-bar"></div>
+          <div>
+            <strong>${event.type} · ${lead ? lead.name : "Lead"}</strong>
+            <span>${displayDate(event.date)} · ${event.source}${event.premium ? " · " + currency.format(event.premium) : ""}</span>
+            <span>${event.notes || ""}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderActivity() {
+      $("activityLead").innerHTML = leads.map(lead => `<option value="${lead.id}">${lead.name}</option>`).join("");
+      $("activityLead").value = selectedLeadId;
+      $("activityDate").value = todayISO();
+      $("logCount").textContent = `${activities.length} total`;
+      $("activityTimeline").innerHTML = [...activities]
+        .sort((a, b) => b.date.localeCompare(a.date))
+        .map(event => eventMarkup(event))
+        .join("");
+    }
+
+    function fillSelect(id, values, selected) {
+      $(id).innerHTML = values.map(value => `<option ${value === selected ? "selected" : ""}>${value}</option>`).join("");
+    }
+
+    function renderLeadForm() {
+      fillSelect("leadProducer", producers, producers[0]);
+      fillSelect("leadSource", leadSources, "Paid");
+      fillSelect("leadProduct", products, products[0]);
+      fillSelect("leadCarrier", carriers, carriers[0]);
+      fillSelect("leadStatus", statuses, "New");
+    }
+
+    function showPanel(panel) {
+      activePanel = panel;
+      document.querySelectorAll(".panel").forEach(item => item.classList.remove("active"));
+      $(`panel-${panel}`).classList.add("active");
+      document.querySelectorAll(".nav-btn").forEach(item => {
+        item.classList.toggle("active", item.dataset.panel === panel);
+      });
+      render();
+    }
+
+    function toast(message) {
+      const el = $("toast");
+      el.textContent = message;
+      el.classList.add("show");
+      window.setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function render() {
+      renderStats();
+      renderLeads();
+      renderDetail();
+      renderActivity();
+    }
+
+    $("search").addEventListener("input", renderLeads);
+    $("statusFilter").addEventListener("change", renderLeads);
+    $("backToLeads").addEventListener("click", () => showPanel("leads"));
+    $("quickLog").addEventListener("click", () => showPanel("activity"));
+    document.querySelectorAll(".nav-btn").forEach(button => {
+      button.addEventListener("click", () => showPanel(button.dataset.panel));
+    });
+
+    $("activityForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const entry = {
+        leadId: $("activityLead").value,
+        date: $("activityDate").value || todayISO(),
+        type: $("activityType").value,
+        source: $("activitySource").value,
+        premium: Number($("activityPremium").value || 0),
+        notes: $("activityNotes").value.trim()
+      };
+      selectedLeadId = entry.leadId;
+      activities.unshift(entry);
+      applyActivityToLead(entry);
+      saveState();
+      $("activityPremium").value = "";
+      $("activityNotes").value = "";
+      render();
+      toast("Activity saved and CRM updated");
+      showPanel("detail");
+    });
+
+    $("leadForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const nextNumber = leads.length + 1001;
+      const lead = {
+        id: `L-${nextNumber}`,
+        name: $("leadName").value.trim(),
+        producer: $("leadProducer").value,
+        source: $("leadSource").value,
+        product: $("leadProduct").value,
+        carrier: $("leadCarrier").value,
+        status: $("leadStatus").value,
+        premium: Number($("leadPremium").value || 0),
+        probability: $("leadStatus").value === "Application" ? 82 : 30,
+        nextFollowUp: todayISO(),
+        lastActivity: todayISO(),
+        calls: 0,
+        contacts: 0,
+        appointments: 0,
+        applications: $("leadStatus").value === "Application" ? 1 : 0,
+        policies: $("leadStatus").value === "Issued" ? 1 : 0,
+        phone: $("leadPhone").value.trim(),
+        email: $("leadEmail").value.trim(),
+        notes: $("leadNotes").value.trim()
+      };
+      leads.unshift(lead);
+      selectedLeadId = lead.id;
+      saveState();
+      event.target.reset();
+      renderLeadForm();
+      render();
+      toast("Lead created on this phone");
+      showPanel("detail");
+    });
+
+    $("exportData").addEventListener("click", () => {
+      const payload = JSON.stringify({ exportedAt: new Date().toISOString(), leads, activities }, null, 2);
+      const blob = new Blob([payload], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement("a");
+      anchor.href = url;
+      anchor.download = "tomlin-crm-backup.json";
+      anchor.click();
+      URL.revokeObjectURL(url);
+      toast("Backup exported");
+    });
+
+    $("resetDemo").addEventListener("click", () => {
+      if (!confirm("Reset this phone's CRM data to the starter demo?")) return;
+      leads = clone(starterLeads);
+      activities = clone(starterActivities);
+      selectedLeadId = "L-1002";
+      saveState();
+      render();
+      toast("Standalone CRM reset");
+      showPanel("leads");
+    });
+
+    window.crmTest = {
+      leads,
+      activities,
+      logActivity(entry) {
+        activities.unshift(entry);
+        applyActivityToLead(entry);
+        render();
+      },
+      getLead(id) {
+        return leads.find(lead => lead.id === id);
+      }
+    };
+
+    renderLeadForm();
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./tomlin-mobile-crm-sw.js").catch(() => {});
+    }
+
+    render();
+  </script>
+</body>
+</html>

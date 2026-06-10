@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#11304c"/>
+  <path d="M96 352c40-88 96-132 168-132s124 44 152 132" fill="none" stroke="#00a6a6" stroke-width="36" stroke-linecap="round"/>
+  <circle cx="184" cy="168" r="48" fill="#ffb703"/>
+  <circle cx="312" cy="168" r="48" fill="#1fc58e"/>
+  <path d="M120 372h272" stroke="#ffffff" stroke-width="34" stroke-linecap="round"/>
+  <text x="256" y="438" text-anchor="middle" font-family="Arial, sans-serif" font-size="74" font-weight="800" fill="#ffffff">TA</text>
+</svg>
